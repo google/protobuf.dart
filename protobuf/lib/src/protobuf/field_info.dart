@@ -308,6 +308,10 @@ class MapFieldInfo<K, V> extends FieldInfo<PbMap<K, V>?> {
     assert(!PbFieldType.isEnum(type) || valueOf != null);
   }
 
+  @override
+  PbMap<K, V> get readonlyDefault =>
+      newUnmodifiablePbMap<K, V>(keyFieldType, valueFieldType);
+
   FieldInfo get valueFieldInfo =>
       mapEntryBuilderInfo.fieldInfo[mapValueFieldNumber]!;
 

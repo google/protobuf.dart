@@ -1,5 +1,8 @@
 ## 6.1.1-wip
 
+* `GeneratedMessage.getDefaultForField` now returns an unmodifiable map for
+  map fields, as it does for repeated fields.
+
 * Use `json_web.dart` on DDC (`dartdevc`) in addition to `dart2js`.
 
 ## 6.1.0

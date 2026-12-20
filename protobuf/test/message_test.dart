@@ -90,6 +90,11 @@ void main() {
     }, throwsError('tag 123 not defined in Rec'));
   });
 
+  test('getDefaultForField returns an unmodifiable map for map fields', () {
+    final defaultMap = Rec().getDefaultForField(8) as Map<String, String>;
+    expect(() => defaultMap['a'] = 'b', throwsA(isA<UnsupportedError>()));
+  });
+
   test('operator== and hashCode works for frozen message', () {
     final a =
         Rec()
