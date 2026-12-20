@@ -101,7 +101,17 @@ bool _startsWithDigit(String input) =>
 /// be transformed.
 ///
 /// If [input] starts with a digit after transformation, prefix with an 'x'.
+///
+/// Throws an [ArgumentError] if [input] consists only of underscores, as there
+/// is nothing to move the underscores behind.
 String avoidInitialUnderscore(String input) {
+  if (input.isNotEmpty && input.codeUnits.every((c) => c == 0x5f)) {
+    throw ArgumentError.value(
+      input,
+      'input',
+      'cannot be converted to a Dart identifier',
+    );
+  }
   while (input.startsWith('_')) {
     input = '${input.substring(1)}_';
   }
