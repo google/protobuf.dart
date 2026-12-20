@@ -1,5 +1,8 @@
 ## 25.1.1-wip
 
+* Report an error instead of hanging when a name consists only of
+  underscores, such as an enum value named `_`.
+
 ## 25.1.0
 
 * Deprecate `create` method. Users should use constructor or constructor

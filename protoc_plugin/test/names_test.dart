@@ -155,6 +155,8 @@ void main() {
     expect(names.avoidInitialUnderscore('__foo'), 'foo__');
     expect(names.avoidInitialUnderscore('_6E'), 'x6E_');
     expect(names.avoidInitialUnderscore('__6E'), 'x6E__');
+    expect(() => names.avoidInitialUnderscore('_'), throwsArgumentError);
+    expect(() => names.avoidInitialUnderscore('__'), throwsArgumentError);
   });
 
   test('legalDartIdentifier', () {
