@@ -431,10 +431,14 @@ class FileGenerator extends ProtobufContainer {
     }
 
     for (final publicDependency in descriptor.publicDependency) {
+      final dependencyPath = descriptor.dependency[publicDependency];
+      // Well-known types without enums have no .pbenum.dart in the protobuf
+      // package, so there is nothing to export.
+      if (isWellKnownTypeWithoutEnumFile(dependencyPath)) continue;
       _addExport(
         importWriter,
         config,
-        Uri.file(descriptor.dependency[publicDependency]),
+        Uri.file(dependencyPath),
         '.pbenum.dart',
       );
     }

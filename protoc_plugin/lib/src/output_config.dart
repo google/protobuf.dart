@@ -68,6 +68,20 @@ Set<String> _wellKnownTypeProtoPaths = {
   '${_wktImportPrefix}wrappers.proto',
 };
 
+/// Well-known type protos that have a pre-generated `.pbenum.dart` in the
+/// protobuf package. The other well-known types only ship `.pb.dart` and
+/// `.pbjson.dart`, so their `.pbenum.dart` must not be exported.
+const _wellKnownTypeProtoPathsWithEnums = {
+  '${_wktImportPrefix}struct.proto',
+  '${_wktImportPrefix}type.proto',
+};
+
+/// Whether [importPath] is a well-known type proto without a packaged
+/// `.pbenum.dart` file.
+bool isWellKnownTypeWithoutEnumFile(String importPath) =>
+    _wellKnownTypeProtoPaths.contains(importPath) &&
+    !_wellKnownTypeProtoPathsWithEnums.contains(importPath);
+
 String? _wellKnownProtoImport(String importPath, String extension) {
   if (!_wellKnownTypeProtoPaths.contains(importPath)) {
     return null;
